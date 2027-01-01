@@ -374,7 +374,7 @@ class MainActivity : Activity() {
 
     companion object {
         private const val MODEL_URL =
-            "https://huggingface.co/TheBloke/dolphin-2.7-phi-2-GGUF/resolve/main/dolphin-2.7-phi-2.Q4_K_M.gguf?download=true"
+            "https://huggingface.co/mradermacher/dolphin-2.7-phi-2-GGUF/resolve/main/dolphin-2.7-phi-2.Q4_K_M.gguf?download=true"
         private const val MODEL_FILE_NAME = "dolphin-2.7-phi-2.Q4_K_M.gguf"
         private const val MIN_MODEL_BYTES = 1_000_000_000L
         private const val MIN_FREE_SPACE_BYTES = 2_000_000_000L
