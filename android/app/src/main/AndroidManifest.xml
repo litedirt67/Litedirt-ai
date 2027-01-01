@@ -3,7 +3,7 @@
 
     <application
         android:allowBackup="false"
-        android:label="Litedirt AI"
+        android:label="Litedirt AI Phi"
         android:theme="@android:style/Theme.Material.Light.NoActionBar"
         android:usesCleartextTraffic="false">
         <activity

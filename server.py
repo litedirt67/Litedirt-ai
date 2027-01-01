@@ -10,7 +10,7 @@ from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent
 OLLAMA_URL = "http://127.0.0.1:11434"
-MODEL = "dolphin-mistral"
+MODEL = "dolphin-phi"
 API_TOKEN = os.environ.get("LITEDIRT_API_TOKEN", "")
 MAX_BODY_SIZE = 256 * 1024
 MAX_MESSAGES = 20
@@ -141,7 +141,7 @@ class LitedirtHandler(SimpleHTTPRequestHandler):
         except (URLError, TimeoutError):
             self.send_json(
                 503,
-                {"error": "Can't reach Ollama. Start Ollama and install the model with: ollama pull dolphin-mistral"},
+                {"error": "Can't reach Ollama. Start Ollama and install the model with: ollama pull dolphin-phi"},
             )
             return
         except (json.JSONDecodeError, UnicodeDecodeError):

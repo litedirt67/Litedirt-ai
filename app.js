@@ -223,7 +223,7 @@ function appendChatMessage(role, text) {
   message.className = `chat-message ${role}`;
   const label = document.createElement("span");
   label.className = "chat-role";
-  label.textContent = role === "user" ? "You" : "Dolphin Mistral";
+  label.textContent = role === "user" ? "You" : "Dolphin Phi";
   const content = document.createElement("p");
   content.textContent = text;
   message.append(label, content);

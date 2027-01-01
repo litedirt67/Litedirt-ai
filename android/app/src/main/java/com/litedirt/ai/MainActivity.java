@@ -33,7 +33,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 public final class MainActivity extends Activity {
-    private static final String MODEL = "Dolphin Mistral";
+    private static final String MODEL = "Dolphin Phi";
     private static final int INK = Color.rgb(25, 33, 29);
     private static final int GREEN = Color.rgb(35, 93, 70);
     private static final int MUTED = Color.rgb(112, 124, 115);
@@ -175,7 +175,7 @@ public final class MainActivity extends Activity {
                 boolean available = result.optBoolean("available");
                 boolean ready = result.optBoolean("ready");
                 String message = ready ? MODEL + " is ready."
-                        : available ? "Ollama is running; install dolphin-mistral on the server."
+                        : available ? "Ollama is running; install dolphin-phi on the server."
                         : "Ollama is unavailable on the server.";
                 mainHandler.post(() -> statusText.setText(message));
             } catch (Exception error) {
