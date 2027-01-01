@@ -74,9 +74,9 @@ class MainActivity : Activity() {
             setPadding(dp(12), dp(10), dp(12), dp(10))
             background = background(Color.WHITE, 12, 1, Color.rgb(232, 235, 231))
         }
-        modelCard.addView(text("Dolphin Phi 2.7B · Q4", 14, INK, true), matchWrap())
-        modelCard.addView(text("About 1.6 GB download. Stored privately on this phone.", 12, MUTED, false), matchWrap())
-        downloadButton = button("Download model (~1.6 GB)")
+        modelCard.addView(text("Dolphin 2.6 Phi-2 · Q4", 14, INK, true), matchWrap())
+        modelCard.addView(text("About 1.79 GB download. Stored privately on this phone.", 12, MUTED, false), matchWrap())
+        downloadButton = button("Download model (~1.79 GB)")
         modelCard.addView(downloadButton, buttonParams())
         statusText = text("Model has not been downloaded yet.", 12, MUTED, false)
         modelCard.addView(statusText, matchWrap().apply { topMargin = dp(7) })
@@ -374,8 +374,8 @@ class MainActivity : Activity() {
 
     companion object {
         private const val MODEL_URL =
-            "https://huggingface.co/mradermacher/dolphin-2.7-phi-2-GGUF/resolve/main/dolphin-2.7-phi-2.Q4_K_M.gguf?download=true"
-        private const val MODEL_FILE_NAME = "dolphin-2.7-phi-2.Q4_K_M.gguf"
+            "https://huggingface.co/TheBloke/dolphin-2_6-phi-2-GGUF/resolve/main/dolphin-2_6-phi-2.Q4_K_M.gguf?download=true"
+        private const val MODEL_FILE_NAME = "dolphin-2_6-phi-2.Q4_K_M.gguf"
         private const val MIN_MODEL_BYTES = 1_000_000_000L
         private const val MIN_FREE_SPACE_BYTES = 2_000_000_000L
         private const val TEMP_SPACE_BYTES = 100_000_000L

@@ -18,7 +18,7 @@ Open `http://127.0.0.1:8000` and choose **AI Chat**. Chat requests are forwarded
 
 ## Android app
 
-The Android app runs Dolphin Phi 2.7B Q4 on-device with llama.cpp. On first launch, tap **Download model**; the roughly 1.6 GB GGUF is downloaded directly to private app storage, then inference works offline. No VPS, Ollama service, or paid AI API key is required. Allow about 2 GB of free phone storage and enough RAM for local inference.
+The Android app runs Dolphin 2.6 Phi-2 Q4 on-device with llama.cpp. On first launch, tap **Download model**; the roughly 1.79 GB GGUF is downloaded directly to private app storage, then inference works offline. No VPS, Ollama service, or paid AI API key is required. Allow about 2 GB of free phone storage and enough RAM for local inference.
 
 The Android `1.0.3` APK has its own package ID, so install it alongside earlier releases without uninstalling them; previous GitHub releases remain available. It requires Android 13+ and supports arm64 and x86_64. To build locally, initialize the llama.cpp submodule and use JDK 17, Android SDK 36, NDK 29, and CMake 3.31.6:
 
