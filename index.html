@@ -31,6 +31,10 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M10 18h4"/></svg>
             Devices
           </button>
+          <button class="nav-item" data-view="chat">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-6a7.5 7.5 0 1 1 17-3.5Z"/><path d="M8 11h.01M12 11h.01M16 11h.01"/></svg>
+            AI Chat
+          </button>
         </nav>
 
         <div class="sidebar-footer">
@@ -100,6 +104,44 @@
               </div>
             </div>
             <div class="device-grid" id="deviceGrid"></div>
+          </section>
+
+          <section id="chatView" class="view">
+            <div class="page-heading">
+              <div>
+                <p class="eyebrow">LOCAL INFERENCE</p>
+                <h1>AI Chat</h1>
+              </div>
+              <button class="secondary-button" id="clearChat">New chat</button>
+            </div>
+            <div class="chat-panel">
+              <div class="chat-header">
+                <span class="model-icon">DM</span>
+                <div class="chat-model-info">
+                  <strong>Dolphin Mistral</strong>
+                  <span>Local open model · Ollama</span>
+                </div>
+                <div class="chat-status" id="modelStatus"><span class="status-dot"></span>Checking model…</div>
+              </div>
+              <div class="chat-messages" id="chatMessages" aria-live="polite">
+                <div class="chat-welcome">
+                  <span class="welcome-mark">AI</span>
+                  <h2>Ask your local AI</h2>
+                  <p>Chat runs on your own computer with Ollama. Your messages are sent only to your local model.</p>
+                  <div class="suggestions">
+                    <button class="suggestion">Explain how local AI works</button>
+                    <button class="suggestion">Help me compare AI models</button>
+                  </div>
+                </div>
+              </div>
+              <form class="chat-form" id="chatForm">
+                <textarea id="chatInput" rows="1" maxlength="8000" placeholder="Message Dolphin Mistral…" aria-label="Message Dolphin Mistral"></textarea>
+                <button class="send-button" id="sendMessage" type="submit" aria-label="Send message" disabled>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 14-7-5 14-2-6-7-1Z"/><path d="m12 13 7-8"/></svg>
+                </button>
+                <p>Runs locally with Ollama. Open models can produce inaccurate or unexpected responses.</p>
+              </form>
+            </div>
           </section>
         </div>
       </main>

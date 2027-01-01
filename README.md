@@ -1,11 +1,17 @@
 # Litedirt-ai
 
-Static AI model news dashboard with model search, category filters, model context support, and an AnTuTu 100K/1M device compatibility matrix.
+Static AI model news dashboard with model search, category filters, model context support, an AnTuTu 100K/1M device compatibility matrix, and local AI chat.
 
-## Run locally
+## Run the local AI chat
 
+Install [Ollama](https://ollama.com/download), then download the free community model:
 ```bash
-python3 -m http.server 4173
+ollama pull dolphin-mistral
 ```
 
-Open `http://localhost:4173`.
+Start Ollama, then launch the app server:
+```bash
+python3 server.py
+```
+
+Open `http://127.0.0.1:8000` and choose **AI Chat**. Chat requests are forwarded only to Ollama on your own computer; no paid API key is needed. The Dolphin model is community-tuned and may respond differently from models with stricter moderation. This app does not train a new model.

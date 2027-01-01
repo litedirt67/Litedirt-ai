@@ -190,3 +190,109 @@ document.addEventListener("keydown", (event) => {
     document.getElementById("searchInput").focus();
   }
 });
+
+const chatForm = document.getElementById("chatForm");
+const chatInput = document.getElementById("chatInput");
+const chatMessages = document.getElementById("chatMessages");
+const sendButton = document.getElementById("sendMessage");
+const modelStatus = document.getElementById("modelStatus");
+const welcomeMarkup = chatMessages.innerHTML;
+const chatHistory = [];
+
+function bindSuggestions() {
+  document.querySelectorAll(".suggestion").forEach((button) => {
+    button.addEventListener("click", () => {
+      chatInput.value = button.textContent;
+      sendButton.disabled = false;
+      chatForm.requestSubmit();
+    });
+  });
+}
+
+function appendChatMessage(role, text) {
+  const message = document.createElement("div");
+  message.className = `chat-message ${role}`;
+  const label = document.createElement("span");
+  label.className = "chat-role";
+  label.textContent = role === "user" ? "You" : "Dolphin Mistral";
+  const content = document.createElement("p");
+  content.textContent = text;
+  message.append(label, content);
+  chatMessages.append(message);
+  chatMessages.scrollTop = chatMessages.scrollHeight;
+  return message;
+}
+
+async function checkLocalModel() {
+  try {
+    const response = await fetch("/api/status");
+    if (!response.ok) throw new Error("Status check failed");
+    const result = await response.json();
+    modelStatus.classList.toggle("ready", result.ready);
+    const label = result.ready ? "Model ready" : result.available ? "Install model" : "Start Ollama";
+    modelStatus.innerHTML = `<span class="status-dot"></span>${label}`;
+  } catch {
+    modelStatus.classList.remove("ready");
+    modelStatus.innerHTML = '<span class="status-dot"></span>Start local server';
+  }
+}
+
+chatInput.addEventListener("input", () => {
+  sendButton.disabled = chatInput.value.trim().length === 0;
+  chatInput.style.height = "auto";
+  chatInput.style.height = `${Math.min(chatInput.scrollHeight, 160)}px`;
+});
+
+chatInput.addEventListener("keydown", (event) => {
+  if (event.key === "Enter" && !event.shiftKey) {
+    event.preventDefault();
+    if (!sendButton.disabled) chatForm.requestSubmit();
+  }
+});
+
+chatForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const prompt = chatInput.value.trim();
+  if (!prompt || sendButton.disabled) return;
+
+  chatMessages.querySelector(".chat-welcome")?.remove();
+  appendChatMessage("user", prompt);
+  chatHistory.push({ role: "user", content: prompt });
+  chatInput.value = "";
+  chatInput.style.height = "auto";
+  sendButton.disabled = true;
+  sendButton.classList.add("busy");
+  const pending = appendChatMessage("assistant", "Thinking…");
+
+  try {
+    const response = await fetch("/api/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ messages: chatHistory.slice(-20) }),
+    });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || "The local model request failed.");
+    pending.querySelector("p").textContent = result.reply;
+    chatHistory.push({ role: "assistant", content: result.reply });
+  } catch (error) {
+    pending.querySelector("p").textContent = error.message;
+    pending.classList.add("chat-error");
+  } finally {
+    sendButton.classList.remove("busy");
+    sendButton.disabled = chatInput.value.trim().length === 0;
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+    checkLocalModel();
+  }
+});
+
+document.getElementById("clearChat").addEventListener("click", () => {
+  chatHistory.length = 0;
+  chatMessages.innerHTML = welcomeMarkup;
+  bindSuggestions();
+  chatInput.value = "";
+  sendButton.disabled = true;
+  checkLocalModel();
+});
+
+bindSuggestions();
+checkLocalModel();
