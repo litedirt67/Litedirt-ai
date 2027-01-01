@@ -18,14 +18,14 @@ Open `http://127.0.0.1:8000` and choose **AI Chat**. Chat requests are forwarded
 
 ## Android app
 
-The native Android client connects to this server; the model runs on the server, not on the phone. For a remote server, place it behind an HTTPS reverse proxy and set an API token before starting the Python server:
+The native Android client connects to this server; the model runs on the server, not on the phone. No paid AI-provider API key is used. A server access token is optional for local use; for a public VPS, use one (or restrict access through a private VPN) to protect the model endpoint:
 
 ```bash
 export LITEDIRT_API_TOKEN="$(python3 -c 'import secrets; print(secrets.token_urlsafe(32))')"
 python3 server.py
 ```
 
-In the Android app, enter the HTTPS base URL and the same token. Keep the Python server bound to localhost behind the reverse proxy; do not expose port 8000 directly. In the web chat, enter the token in the **Server token** field.
+If you configured `LITEDIRT_API_TOKEN`, enter that same token in the Android app or the web chat. If you did not set it, leave the token field blank. Keep the Python server bound to localhost behind the HTTPS reverse proxy; do not expose port 8000 directly.
 
 Open the `android/` directory in Android Studio (JDK 17 and Android SDK 35), or build from a shell:
 

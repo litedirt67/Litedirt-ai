@@ -88,7 +88,7 @@ public final class MainActivity extends Activity {
         serverInput.setHint("https://your-domain.example");
         settings.addView(serverInput, editParams());
 
-        TextView tokenLabel = text("API token", 12, INK, true);
+        TextView tokenLabel = text("Optional server access token", 12, INK, true);
         LinearLayout.LayoutParams tokenLabelParams = matchWrap();
         tokenLabelParams.topMargin = dp(5);
         settings.addView(tokenLabel, tokenLabelParams);
@@ -96,7 +96,7 @@ public final class MainActivity extends Activity {
         tokenInput.setSingleLine(true);
         tokenInput.setTextSize(14);
         tokenInput.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
-        tokenInput.setHint("Required if server token auth is enabled");
+        tokenInput.setHint("Leave blank unless your server requires it");
         settings.addView(tokenInput, editParams());
 
         Button connectButton = button("Connect");
