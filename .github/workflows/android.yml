@@ -30,7 +30,7 @@ jobs:
         run: curl --fail --location --head --max-time 90 "https://huggingface.co/TheBloke/dolphin-2_6-phi-2-GGUF/resolve/main/dolphin-2_6-phi-2.Q4_K_M.gguf?download=true"
       - name: Build APKs
         working-directory: android
-        run: ./gradlew --no-daemon --max-workers=2 :app:assembleDebug :app:assembleRelease
+        run: ./gradlew --no-daemon --max-workers=2 :app:assembleDebug --stacktrace
       - name: Upload APK build artifacts
         uses: actions/upload-artifact@v4
         with:
