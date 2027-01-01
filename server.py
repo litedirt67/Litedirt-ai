@@ -1,4 +1,5 @@
 import json
+import hmac
 import os
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -10,6 +11,7 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parent
 OLLAMA_URL = "http://127.0.0.1:11434"
 MODEL = "dolphin-mistral"
+API_TOKEN = os.environ.get("LITEDIRT_API_TOKEN", "")
 MAX_BODY_SIZE = 256 * 1024
 MAX_MESSAGES = 20
 MAX_MESSAGE_LENGTH = 8000
@@ -28,8 +30,17 @@ class LitedirtHandler(SimpleHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def is_authorized(self):
+        if not API_TOKEN:
+            return True
+        provided = self.headers.get("Authorization", "")
+        return hmac.compare_digest(provided, f"Bearer {API_TOKEN}")
+
     def do_GET(self):
         if urlsplit(self.path).path == "/api/status":
+            if not self.is_authorized():
+                self.send_json(401, {"error": "Valid API token required."})
+                return
             try:
                 with urlopen(f"{OLLAMA_URL}/api/tags", timeout=3) as response:
                     data = json.loads(response.read())
@@ -54,6 +65,9 @@ class LitedirtHandler(SimpleHTTPRequestHandler):
     def do_POST(self):
         if urlsplit(self.path).path != "/api/chat":
             self.send_error(404)
+            return
+        if not self.is_authorized():
+            self.send_json(401, {"error": "Valid API token required."})
             return
 
         try:

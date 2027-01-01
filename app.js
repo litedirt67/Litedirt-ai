@@ -196,8 +196,17 @@ const chatInput = document.getElementById("chatInput");
 const chatMessages = document.getElementById("chatMessages");
 const sendButton = document.getElementById("sendMessage");
 const modelStatus = document.getElementById("modelStatus");
+const apiTokenInput = document.getElementById("apiToken");
 const welcomeMarkup = chatMessages.innerHTML;
 const chatHistory = [];
+apiTokenInput.value = sessionStorage.getItem("litedirtApiToken") || "";
+
+function apiHeaders(includeJson = false) {
+  const headers = includeJson ? { "Content-Type": "application/json" } : {};
+  const token = apiTokenInput.value.trim();
+  if (token) headers.Authorization = `Bearer ${token}`;
+  return headers;
+}
 
 function bindSuggestions() {
   document.querySelectorAll(".suggestion").forEach((button) => {
@@ -225,7 +234,12 @@ function appendChatMessage(role, text) {
 
 async function checkLocalModel() {
   try {
-    const response = await fetch("/api/status");
+    const response = await fetch("/api/status", { headers: apiHeaders() });
+    if (response.status === 401) {
+      modelStatus.classList.remove("ready");
+      modelStatus.innerHTML = '<span class="status-dot"></span>Enter server token';
+      return;
+    }
     if (!response.ok) throw new Error("Status check failed");
     const result = await response.json();
     modelStatus.classList.toggle("ready", result.ready);
@@ -267,7 +281,7 @@ chatForm.addEventListener("submit", async (event) => {
   try {
     const response = await fetch("/api/chat", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: apiHeaders(true),
       body: JSON.stringify({ messages: chatHistory.slice(-20) }),
     });
     const result = await response.json();
@@ -283,6 +297,11 @@ chatForm.addEventListener("submit", async (event) => {
     chatMessages.scrollTop = chatMessages.scrollHeight;
     checkLocalModel();
   }
+});
+
+apiTokenInput.addEventListener("change", () => {
+  sessionStorage.setItem("litedirtApiToken", apiTokenInput.value.trim());
+  checkLocalModel();
 });
 
 document.getElementById("clearChat").addEventListener("click", () => {
