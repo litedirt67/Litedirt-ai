@@ -1,17 +1,22 @@
 plugins {
     id "com.android.application"
+    id "org.jetbrains.kotlin.android"
 }
 
 android {
     namespace "com.litedirt.ai"
-    compileSdk 35
+    compileSdk 36
 
     defaultConfig {
         applicationId "com.litedirt.ai.dolphinphi"
-        minSdk 24
-        targetSdk 35
-        versionCode 3
-        versionName "1.0.2"
+        minSdk 33
+        targetSdk 36
+        versionCode 4
+        versionName "1.0.3"
+
+        ndk {
+            abiFilters "arm64-v8a", "x86_64"
+        }
     }
 
     buildTypes {
@@ -19,4 +24,13 @@ android {
             minifyEnabled false
         }
     }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation project(":llama")
 }
