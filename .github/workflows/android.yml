@@ -28,9 +28,9 @@ jobs:
         run: sdkmanager "platforms;android-36" "build-tools;36.0.0" "ndk;29.0.13113456" "cmake;3.31.6"
       - name: Verify public model download
         run: |
-          curl --fail --silent --show-error --max-time 30 "https://huggingface.co/api/models?search=dolphin-phi&limit=100" \
-            | jq -r '.[].id'
-          curl --location --head --max-time 90 "https://huggingface.co/mradermacher/dolphin-2.7-phi-2-GGUF/resolve/main/dolphin-2.7-phi-2.Q4_K_M.gguf?download=true" || true
+          curl --fail --silent --show-error --max-time 30 "https://huggingface.co/api/models/TheBloke/dolphin-2_6-phi-2-GGUF" \
+            | jq -r '.siblings[].rfilename'
+          curl --location --head --max-time 90 "https://huggingface.co/TheBloke/dolphin-2_6-phi-2-GGUF/resolve/main/dolphin-2_6-phi-2.Q4_K_M.gguf?download=true" || true
       - name: Build APKs
         working-directory: android
         run: ./gradlew --no-daemon --max-workers=2 :app:assembleDebug :app:assembleRelease
